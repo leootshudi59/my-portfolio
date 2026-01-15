@@ -3,13 +3,13 @@
 import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 import {
-  Menu, X, Moon, Sun, Mail, Phone, MapPin,
-  Github, Linkedin, ExternalLink, Code2, Database,
-  Layout, Server, Terminal, GraduationCap, Languages
+  Menu, X, Moon, Sun, Mail, MapPin,
+  Github, Linkedin, Layout, Server, Database, 
+  Terminal, GraduationCap, Languages
 } from "lucide-react";
 import Image from "next/image";
 
-// --- DONNÉES DU CV [cite: 1, 10, 11] ---
+// --- DONNÉES DU CV ---
 const DATA = {
   profile: {
     name: "Léo OTSHUDI",
@@ -77,11 +77,18 @@ const DATA = {
   ],
   projects: [
     {
+      title: "ChainHabits",
+      period: "Projet Perso",
+      description: "Application décentralisée (DApp) de suivi d'habitudes. Gamification de la discipline personnelle via la Blockchain : engagez des fonds sur vos objectifs, récupérez-les si vous réussissez.",
+      tech: ["Next.js", "Solidity", "Hardhat", "Ethers.js"],
+      image: "chainhabits"
+    },
+    {
       title: "Camping de la Charderie",
       period: "06/2025 - Aujourd'hui",
       description: "Application pour un camping en Ardèche permettant aux utilisateurs de gérer leur séjour.",
       tech: ["Next.js", "Node.js", "API REST", "GitHub Actions", "Vitest"],
-      image: "camping" // Placeholder pour logique d'image
+      image: "camping"
     }
   ],
   education: [
@@ -142,7 +149,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex-shrink-0 font-bold text-xl tracking-tighter text-blue-600">
-            leo59.dev
+            Léo.Dev
           </div>
 
           {/* Desktop Menu */}
@@ -242,17 +249,18 @@ export default function Home() {
             </a>
           </div>
         </div>
+        
         {/* Abstract visual or Photo placeholder */}
         <div className="flex-1 flex justify-center relative">
           <div className="w-72 h-72 md:w-96 md:h-96 bg-gradient-to-tr from-blue-600 to-purple-500 rounded-full blur-3xl opacity-20 absolute -z-10 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
 
           <div className="relative w-64 h-64 md:w-80 md:h-80 bg-slate-200 dark:bg-slate-800 rounded-2xl rotate-3 shadow-2xl border-4 border-white dark:border-slate-700 overflow-hidden group hover:rotate-0 transition-transform duration-500 ease-out">
             <Image
-              src="/me.jpg"       // Assure-toi que le fichier est bien dans le dossier public
+              src="/me.jpg"
               alt="Léo Otshudi"
-              fill                // Remplit automatiquement le carré
-              className="object-cover" // Recadre l'image proprement sans la déformer
-              priority            // Charge l'image en priorité (c'est le héros de la page)
+              fill
+              className="object-cover"
+              priority
             />
             <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
           </div>
@@ -281,19 +289,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* EXPÉRIENCES */}
+      {/* EXPÉRIENCES - AVEC INVERSION GAUCHE/DROITE */}
       <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-slate-50/50 dark:bg-slate-900/20 rounded-3xl">
         <SectionTitle>Expériences Professionnelles</SectionTitle>
         <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 before:to-transparent">
           {DATA.experience.map((exp, index) => (
             <div
               key={exp.id}
-              // MODIFICATION 1 : md:even au lieu de md:odd pour inverser le sens
               className="relative flex items-center justify-between md:justify-normal md:even:flex-row-reverse group is-active"
             >
-
               <div
-                // MODIFICATION 2 : Inversion des translations (odd devient positif, even devient négatif)
                 className="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-slate-300 group-hover:bg-blue-600 text-slate-500 group-hover:text-white shadow shrink-0 md:order-1 md:group-odd:translate-x-1/2 md:group-even:-translate-x-1/2 z-10 transition-colors"
               >
                 <div className="font-bold text-xs">{2025 - index}</div>
@@ -326,7 +331,6 @@ export default function Home() {
           {DATA.projects.map((project, idx) => (
             <Card key={idx} className="flex flex-col h-full group">
               <div className="h-48 bg-slate-200 dark:bg-slate-800 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
-                {/* Placeholder for project image */}
                 <Layout size={64} className="text-slate-400 group-hover:scale-110 transition-transform duration-500" />
               </div>
               <div className="flex justify-between items-start mb-2">
